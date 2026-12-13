@@ -1,0 +1,101 @@
+{
+  "seed": 0,
+  "workers": 4,
+  "quick": false,
+  "images": [
+    "astronaut",
+    "brick",
+    "camera",
+    "chelsea",
+    "coffee",
+    "coins",
+    "gravel",
+    "hubble_deep_field",
+    "immunohistochemistry",
+    "moon",
+    "retina",
+    "rocket"
+  ],
+  "homographies_per_image": 8,
+  "n_trials": 11904,
+  "elapsed_seconds": 185.1,
+  "versions": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "opencv": "4.14.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scikit-image": "0.26.0",
+    "fmr": "1.0.0"
+  },
+  "config": {
+    "BREAKDOWN_LEVEL": 0.5,
+    "COVERAGE_LEVELS": [
+      0.3,
+      0.5
+    ],
+    "CV_FOLDS": 5,
+    "DEFAULT_IMAGES": [
+      "astronaut",
+      "camera",
+      "coffee",
+      "chelsea",
+      "rocket",
+      "brick",
+      "gravel",
+      "moon",
+      "coins",
+      "immunohistochemistry",
+      "hubble_deep_field",
+      "retina"
+    ],
+    "DEFAULT_SEED": 0,
+    "DEGRADATIONS": [
+      "gaussian_noise",
+      "gaussian_blur",
+      "motion_blur",
+      "low_light",
+      "jpeg",
+      "illumination_gradient"
+    ],
+    "MAX_KEYPOINTS": 2000,
+    "MAX_SIDE": 512,
+    "METHODS": [
+      "SIFT",
+      "ORB",
+      "AKAZE",
+      "BRISK"
+    ],
+    "N_BOOTSTRAP": 2000,
+    "N_HOMOGRAPHIES": 8,
+    "QUICK_HOMOGRAPHIES": 2,
+    "QUICK_IMAGES": [
+      "astronaut",
+      "coffee",
+      "rocket"
+    ],
+    "RANSAC_CONFIDENCE": 0.995,
+    "RANSAC_MAX_ITERS": 2000,
+    "RANSAC_THRESHOLD_PX": 3.0,
+    "RATIO_TEST": 0.75,
+    "RETENTION": 0.95,
+    "RULE_MIN_INLIERS": 15,
+    "SENSITIVITY_PX": [
+      1.0,
+      3.0,
+      5.0
+    ],
+    "SEVERITIES": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "STREAM_DEGRADATION": 2,
+    "STREAM_FIGURE": 3,
+    "STREAM_HOMOGRAPHY": 1,
+    "SUCCESS_PX": 3.0
+  }
+}
