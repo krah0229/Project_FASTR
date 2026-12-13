@@ -1,4 +1,4 @@
-# 01 Foundations
+# Foundations
 
 My solutions to an introductory OpenCV Project Fastr Induction tasks. Sample images and videos used by the notebooks are in `data/`.
 

@@ -1,3 +1,3 @@
-# 03 Side Projects
+# Applications
 
 Planned. Smaller standalone projects will live here.

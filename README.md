@@ -4,9 +4,9 @@ Computer vision project, organised in three parts.
 
 | Folder | Status | Contents |
 |---|---|---|
-| `01_foundations/` | Complete | OpenCV fundamentals: image and video I/O, drawing, filtering, thresholding, edges and contours, motion and face detection |
-| `02_research/` | Planned | Research work building on the foundations |
-| `03_side_projects/` | Planned | Smaller standalone projects |
+| `foundations/` | Complete | OpenCV fundamentals: image and video I/O, drawing, filtering, thresholding, edges and contours, motion and face detection |
+| `research/` | In progress | Computer vision research studies; first: [feature matching reliability](research/feature_matching_reliability/) |
+| `applications/` | Planned | Computer vision applications built on the foundations |
 
 ## Setup
 

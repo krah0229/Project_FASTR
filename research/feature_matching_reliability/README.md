@@ -62,7 +62,7 @@ per method. The feature-group ablation adds, in order: matching statistics, spat
 
 ## Results
 
-Reference run: Python 3.13, OpenCV 4.14, seed 0, 11,904 trials. Your numbers should be close but are not
+Run: Python 3.14, OpenCV 4.14, Windows, seed 0, 11,904 trials. Your numbers should be close but are not
 guaranteed bit-identical across OpenCV versions. Everything below is generated into `results/summary.md`.
 
 ![Success rate vs severity](results/figures/success_vs_severity.png)
@@ -76,23 +76,23 @@ guaranteed bit-identical across OpenCV versions. Everything below is generated i
 ### Findings
 
 1. **Blur is the dominant failure mode; illumination ramps are harmless.** Success first drops below 50% at
-   severity 1.6 to 3.1 for Gaussian and motion blur, but only at 3.5 to 4.8 for noise and JPEG. No method drops
+   severity 1.6 to 3.1 for Gaussian and motion blur, but only at 3.6 to 4.8 for noise and JPEG. No method drops
    below 50% under the illumination gradient. SIFT is the most robust overall (100% clean, 65.9% across all
-   degraded frames; ORB 47.8%, AKAZE 54.2%, BRISK 47.0%). With 12 source images the intervals are wide, so gaps
+   degraded frames; ORB 48.0%, AKAZE 54.2%, BRISK 47.0%). With 12 source images the intervals are wide, so gaps
    among ORB, AKAZE and BRISK are mostly within noise.
 2. **PSNR and SSIM do not predict failure.** At about 23 dB PSNR, severity-5 Gaussian blur succeeds 1.0% of the
-   time, while severity-3 Gaussian noise (22.7 dB) succeeds 74.2%. Low light at 13.3 dB (63.8% success) is
-   easier than noise at 14.4 dB (33.1%). Image-quality scores cannot stand in for degradation severity.
+   time, while severity-3 Gaussian noise (22.7 dB) succeeds 74.0%. Low light at 13.3 dB (63.5% success) is
+   easier than noise at 14.4 dB (32.8%). Image-quality scores cannot stand in for degradation severity.
 3. **"At least 15 inliers" is an unreliable safety check.** Among results it accepts, 13.1% (SIFT), 22.1%
    (AKAZE), 26.2% (BRISK) and 39.0% (ORB) are wrong: silent failures.
-4. **A learned monitor detects wrong homographies better.** AUROC rises from 0.954 to 0.985 (SIFT), 0.871 to
-   0.946 (ORB), 0.927 to 0.963 (AKAZE) and 0.949 to 0.977 (BRISK) over the inlier count alone, and the
-   probabilities are well calibrated (expected calibration error 0.012 to 0.023). At the rule's own retention of
+4. **A learned monitor detects wrong homographies better.** AUROC rises from 0.954 to 0.984 (SIFT), 0.870 to
+   0.945 (ORB), 0.927 to 0.963 (AKAZE) and 0.949 to 0.976 (BRISK) over the inlier count alone, and the
+   probabilities are well calibrated (expected calibration error 0.012 to 0.021). At the rule's own retention of
    correct results, wrong results let through drop from 29.8% to 13.5% for SIFT. For ORB it only drops from
-   61.8% to 55.2% with logistic regression (42.7% with boosting): ORB remains hard to monitor.
+   61.9% to 54.6% with logistic regression (41.6% with boosting): ORB remains hard to monitor.
 5. **Where the signal comes from matters.** For SIFT, matching statistics, inlier spread and fit quality add
-   nothing over the inlier count (AUROC 0.956 vs 0.954); the jump to 0.985 comes from the plausibility of the
-   implied motion. For ORB and BRISK, the spatial spread of inliers helps most (ORB 0.843 to 0.923).
+   nothing over the inlier count (AUROC 0.956 vs 0.954); the jump to 0.984 comes from the plausibility of the
+   implied motion. For ORB and BRISK, the spatial spread of inliers helps most (ORB 0.842 to 0.924).
 
 ## Design decisions made along the way
 
@@ -111,7 +111,7 @@ Recorded here because they were made after seeing pilot output, and a reader sho
 - Pairs are synthetic homographies of still images, so scenes are planar and degradations are simulated.
   Real sequences with real sensor degradation are the first thing to add.
 - The plausibility prior matches how the benchmark samples motion. On a robot the prior would come from platform
-  kinematics, so treat the 0.985 as the result for a well-specified prior, not a free lunch.
+  kinematics, so treat the 0.984 as the result for a well-specified prior, not a free lunch.
 - A single success threshold (3 px) is used; the sensitivity table shows how the ranking moves at 1 and 5 px.
 - Twelve source images give wide intervals. Use `--images-dir` with more images to tighten them.
 - Only classical detectors are evaluated. The pipeline is method-agnostic, so SuperPoint with LightGlue is a
